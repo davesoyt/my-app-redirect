@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Downloading App...</title>
+    <script type="text/javascript">
+        window.onload = function() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // iOS detection
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.href = "https://apps.apple.com/us/app/YOUR-APP-ID";
+            }
+            // Android detection
+            else if (/android/i.test(userAgent)) {
+                window.location.href = "https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME";
+            }
+            // Fallback for desktop users
+            else {
+                window.location.href = "https://YOUR-WEBSITE.com"; 
+            }
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting you to the app store...</p>
+</body>
+</html>
